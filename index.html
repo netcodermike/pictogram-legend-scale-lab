@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a pictogram from small counts and inspect how unit size and partial symbols change the displayed values.">
+  <title>Pictogram Legend Scale Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab pictogram">
+  <div class="intro"><div><h1>Pictogram Legend Scale Lab</h1><p>Build a pictogram from small counts and inspect how unit size and partial symbols change the displayed values.</p></div><a href="https://github.com/netcodermike/pictogram-legend-scale-lab">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Count symbols</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="Pictogram rows with solid, partial, and empty symbols and numeric labels"></svg>
+      <dl id="stats" class="stats"></dl>
+      <div id="results"></div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+
+      <label>Counts (name, count)
+        <textarea id="counts" rows="6" spellcheck="false">Shells, 17
+Pebbles, 11
+Sea glass, 6
+Driftwood, 3</textarea>
+      </label>
+      <label>Count per symbol<input id="unit" type="number" min="1" max="10000" value="4"></label>
+      <label>Display
+        <select id="mode"><option value="partial">Allow partial symbols</option><option value="whole">Whole symbols only</option></select>
+      </label>
+
+      <details><summary>How it works</summary><p>Each row uses the same count per symbol. Partial mode fills the last icon in proportion to its remainder. Whole-symbol mode rounds down and reports how many observations are omitted.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
