@@ -1,6 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCounts, pictogram } from './app.mjs';
+import { fittingScale, parseCounts, pictogram } from './app.mjs';
+
+test('a negative or fractional count is rejected before generating symbols', () => {
+  for (const count of [-1, 2.5]) {
+    assert.throws(() => pictogram([{ label: 'Example', count }], 2, 'partial'), RangeError);
+  }
+});
+
+test('automatic scale is the smallest legal value in each symbol mode', () => {
+  const rows = parseCounts('A, 49\nB, 0');
+  assert.equal(fittingScale(rows, 'partial'), 3);
+  assert.equal(fittingScale(rows, 'whole'), 2);
+  assert.doesNotThrow(() => pictogram(rows, fittingScale(rows, 'partial'), 'partial'));
+  assert.doesNotThrow(() => pictogram(rows, fittingScale(rows, 'whole'), 'whole'));
+  assert.equal(fittingScale(parseCounts('A, 0\nB, 0'), 'partial'), 1);
+});
 
 test('partial symbols preserve original counts, including zero', () => {
   const [first, second] = pictogram(parseCounts('Glass, 17\nShells, 0'), 4, 'partial');

@@ -8,6 +8,8 @@ Build a pictogram from small counts and inspect how unit size and partial symbol
 
 Enter two to six rows with distinct labels and nonnegative whole counts. Choose a scale large enough to keep every row within 24 symbols. No external information is used.
 
+Fit scale to 24 symbols selects the smallest integer unit size that fits every row in the current symbol mode. Whole-symbol mode may fit with a smaller unit size because it drops remainders.
+
 ## Run locally
 
 From the repository root, run `python -m http.server 8000` and open [localhost:8000](http://localhost:8000/). All inputs are processed in the browser.
